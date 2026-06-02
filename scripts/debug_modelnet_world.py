@@ -4,6 +4,7 @@
 import argparse
 import json
 from collections import OrderedDict
+import os
 from pathlib import Path
 import sys
 
@@ -32,14 +33,16 @@ RAYCAST_ANGLES = [
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, default=REPO_ROOT / "outputs" / "debug_images")
-    parser.add_argument("--report", type=Path, default=REPO_ROOT / "outputs" / "modelnet_debug_report.json")
+    parser.add_argument("--root", type=Path, default=None, help="ModelNet10 dataset root.")
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs") / "debug_images")
+    parser.add_argument("--report", type=Path, default=Path("outputs") / "modelnet_debug_report.json")
     parser.add_argument("--image-size", type=int, default=256)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    dataset_root = args.root or _env_dataset_root()
     records = load_manifest(args.manifest)
     if not records:
         print("error: manifest is empty", file=sys.stderr)
@@ -52,7 +55,12 @@ def main() -> int:
     report = {"classes": {}, "ok": True}
     for class_name, record in first_by_class.items():
         class_dir = args.output_dir / class_name
-        world = ModelNetWorld.from_record(record, image_dir=class_dir, image_size=args.image_size)
+        world = ModelNetWorld.from_record(
+            record,
+            dataset_root=dataset_root,
+            image_dir=class_dir,
+            image_size=args.image_size,
+        )
 
         photos = [world.photo(azimuth, elevation) for azimuth, elevation in PHOTO_ANGLES]
         rays = [world.raycast(azimuth, elevation) for azimuth, elevation in RAYCAST_ANGLES]
@@ -87,6 +95,11 @@ def _check_image(path: Path):
         "channel_ranges": [int(x) for x in ranges],
         "nonblank": any(value > 8 for value in ranges),
     }
+
+
+def _env_dataset_root():
+    value = os.environ.get("MODELNET10_ROOT")
+    return Path(value) if value else None
 
 
 if __name__ == "__main__":

@@ -92,7 +92,7 @@ def iter_modelnet10_records(
                     class_name=class_name,
                     model_id=off_path.stem,
                     split=split_name,
-                    data_path=str(off_path.resolve()),
+                    data_path=off_path.relative_to(root).as_posix(),
                 )
                 yielded += 1
                 if limit_per_class is not None and yielded >= limit_per_class:
@@ -117,3 +117,14 @@ def load_manifest(path: Path) -> List[ModelRecord]:
             if line:
                 records.append(ModelRecord.from_json(json.loads(line)))
     return records
+
+
+def resolve_record_path(record: ModelRecord, dataset_root: Optional[Path] = None) -> Path:
+    data_path = Path(record.data_path)
+    if data_path.is_absolute():
+        return data_path
+    if dataset_root is None:
+        raise ValueError(
+            "Record data_path is relative; pass dataset_root to locate the ModelNet10 files."
+        )
+    return Path(dataset_root) / data_path

@@ -7,7 +7,7 @@ from typing import Dict, Optional
 import numpy as np
 
 from .camera import center_ray, spherical_origin, validate_angles
-from .data import ModelRecord
+from .data import ModelRecord, resolve_record_path
 from .geometry import SurfaceMesh, load_surface
 from .render import render_mesh_photo
 
@@ -31,7 +31,7 @@ class ModelNetWorld:
     ) -> None:
         self.surface = surface
         self.radius = float(radius)
-        self.image_dir = Path(image_dir or "outputs/images").resolve()
+        self.image_dir = Path(image_dir or "outputs/images")
         self.image_size = int(image_size)
         self.class_name = class_name
         self.model_id = model_id
@@ -42,11 +42,12 @@ class ModelNetWorld:
     def from_record(
         cls,
         record: ModelRecord,
+        dataset_root: Path = None,
         radius: float = 2.5,
         image_dir: Path = None,
         image_size: int = 256,
     ) -> "ModelNetWorld":
-        surface = load_surface(Path(record.data_path), record.data_type)
+        surface = load_surface(resolve_record_path(record, dataset_root), record.data_type)
         return cls(
             surface=surface,
             radius=radius,
@@ -175,4 +176,3 @@ class ModelNetWorld:
         if float(np.dot(normal, direction)) > 0.0:
             normal = -normal
         return point, normal, distance
-

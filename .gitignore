@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.pycache_compile/
 .DS_Store
 .venv/
 outputs/images/

@@ -71,7 +71,7 @@ elevation < 0    从下方看
   "azimuth_deg": 0.0,
   "elevation_deg": 20.0,
   "radius": 2.5,
-  "image_path": "/Users/macmini39/Documents/e3e/outputs/images/chair_0890_photo_0000_az+000_el+020.png",
+  "image_path": "outputs/images/chair_0890_photo_0000_az+000_el+020.png",
   "cost": 1.0
 }
 ```
@@ -80,10 +80,10 @@ elevation < 0    从下方看
 
 ## 数据准备
 
-当前代码期望 ModelNet10 已经解压在仓库同级目录：
+当前代码推荐把 ModelNet10 解压在仓库同级目录：
 
 ```text
-/Users/macmini39/Documents/
+project-root/
   e3e/
   ModelNet10/
     bathtub/
@@ -104,7 +104,33 @@ ModelNet10 每个类别下都有 `train` 和 `test` 两个 split，每个样本�
 ModelNet10/chair/test/chair_0890.off
 ```
 
-如果数据目录不在 `../ModelNet10`，运行脚本时需要把 `--root` 改成实际路径。
+如果数据目录不在 `../ModelNet10`，运行脚本时需要把 `--root` 改成实际路径，或者设置环境变量 `MODELNET10_ROOT`。仓库不会把数据集绝对路径写入 manifest。
+
+## 跨平台与路径约定
+
+这个仓库可以在 Windows、macOS 和 Linux 上运行。当前代码只依赖 Python 标准库、`numpy` 和 `Pillow`，没有 macOS 专用 API，也不依赖 OpenGL、Blender 或 pyrender。
+
+路径约定如下：
+
+- manifest 中的 `data_path` 永远是相对 `ModelNet10` 根目录的路径，例如 `chair/test/chair_0890.off`。
+- `photo` 默认返回相对输出路径，例如 `outputs/images/chair_0890_photo_0000_az+000_el+020.png`。
+- 脚本通过 `--root` 或 `MODELNET10_ROOT` 找到本机数据目录。
+- 代码内部使用 `pathlib.Path` 处理路径，因此 manifest 里的 `/` 分隔符在 Windows 上也可以正常解析。
+
+Windows PowerShell 示例：
+
+```powershell
+cd e3e
+python scripts/build_manifest.py --root ..\ModelNet10 --split test --output outputs\manifests\modelnet10_test_manifest.jsonl
+python scripts/smoke_test_world.py --manifest outputs\manifests\modelnet10_test_manifest.jsonl --root ..\ModelNet10 --output-dir outputs\images
+```
+
+也可以先设置环境变量，后续 smoke/debug 命令就不用重复传 `--root`：
+
+```powershell
+$env:MODELNET10_ROOT = "..\ModelNet10"
+python scripts/smoke_test_world.py --manifest outputs\manifests\modelnet10_test_manifest.jsonl --output-dir outputs\images
+```
 
 ## 仓库结构
 
@@ -185,10 +211,12 @@ manifest 每行格式如下：
   "class_name": "chair",
   "model_id": "chair_0890",
   "split": "test",
-  "data_path": "/abs/path/ModelNet10/chair/test/chair_0890.off",
+  "data_path": "chair/test/chair_0890.off",
   "data_type": "mesh_off"
 }
 ```
+
+这里的 `data_path` 是相对 `ModelNet10` 根目录的路径，不是绝对路径。运行 `smoke_test_world.py`、`debug_modelnet_world.py` 或直接调用 `ModelNetWorld.from_record(...)` 时，需要额外提供本机的 ModelNet10 根目录。
 
 `scripts/smoke_test_world.py`
 
@@ -205,6 +233,7 @@ manifest 每行格式如下：
 ```bash
 python3 scripts/smoke_test_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/images \
   --history-output outputs/smoke_history.json
 ```
@@ -214,6 +243,7 @@ python3 scripts/smoke_test_world.py \
 ```bash
 python3 scripts/smoke_test_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --class-name chair \
   --output-dir outputs/images
 ```
@@ -233,6 +263,7 @@ python3 scripts/smoke_test_world.py \
 ```bash
 python3 scripts/debug_modelnet_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/debug_images \
   --report outputs/modelnet_debug_report.json
 ```
@@ -363,15 +394,15 @@ A3: 允许 photo 和 raycast
 ### 1. 进入仓库
 
 ```bash
-cd /Users/macmini39/Documents/e3e
+cd e3e
 ```
 
 ### 2. 确认数据目录
 
-默认假设数据在：
+推荐数据在仓库同级目录：
 
 ```text
-/Users/macmini39/Documents/ModelNet10
+project-root/ModelNet10
 ```
 
 也就是从 `e3e/` 看，路径是：
@@ -410,6 +441,7 @@ toilet/test: 100
 ```bash
 python3 scripts/smoke_test_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/images \
   --history-output outputs/smoke_history.json
 ```
@@ -427,6 +459,7 @@ python3 scripts/smoke_test_world.py \
 ```bash
 python3 scripts/debug_modelnet_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/debug_images \
   --report outputs/modelnet_debug_report.json
 ```
@@ -496,7 +529,7 @@ OK
 命令：
 
 ```bash
-PYTHONPYCACHEPREFIX=/private/tmp/e3e_pycache python3 -m compileall -q src scripts tests
+PYTHONPYCACHEPREFIX=.pycache_compile python3 -m compileall -q src scripts tests
 ```
 
 结果：命令成功退出，没有输出错误。
@@ -504,7 +537,7 @@ PYTHONPYCACHEPREFIX=/private/tmp/e3e_pycache python3 -m compileall -q src script
 说明：
 
 - `src/`、`scripts/`、`tests/` 下 Python 文件都能被解释器正常编译。
-- 使用 `PYTHONPYCACHEPREFIX=/private/tmp/e3e_pycache` 是为了避免 macOS Python 把 cache 写到受限系统目录。
+- 使用 `PYTHONPYCACHEPREFIX=.pycache_compile` 可以把编译缓存写到仓库内的相对目录，避免依赖某个操作系统的临时目录。
 
 ### 验证 3：生成 test manifest
 
@@ -546,6 +579,7 @@ toilet/test: 100
 ```bash
 python3 scripts/smoke_test_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/images \
   --history-output outputs/smoke_history.json \
   --class-name chair \
@@ -572,6 +606,7 @@ python3 scripts/smoke_test_world.py \
 ```bash
 python3 scripts/debug_modelnet_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/debug_images \
   --report outputs/modelnet_debug_report.json \
   --image-size 256
@@ -723,6 +758,7 @@ python3 scripts/build_manifest.py \
 
 python3 scripts/debug_modelnet_world.py \
   --manifest outputs/manifests/modelnet10_test_manifest.jsonl \
+  --root ../ModelNet10 \
   --output-dir outputs/debug_images \
   --report outputs/modelnet_debug_report.json
 ```
@@ -738,7 +774,11 @@ from e3e_world.data import load_manifest
 from e3e_world.world import ModelNetWorld
 
 records = load_manifest(Path("outputs/manifests/modelnet10_test_manifest.jsonl"))
-world = ModelNetWorld.from_record(records[0], image_dir=Path("outputs/images"))
+world = ModelNetWorld.from_record(
+    records[0],
+    dataset_root=Path("../ModelNet10"),
+    image_dir=Path("outputs/images"),
+)
 
 photo_obs = world.photo(azimuth_deg=0, elevation_deg=20)
 ray_obs = world.raycast(azimuth_deg=45, elevation_deg=30)
@@ -751,4 +791,10 @@ print(ray_obs)
 
 ```bash
 export PYTHONPATH=src
+```
+
+Windows PowerShell 中对应写法是：
+
+```powershell
+$env:PYTHONPATH = "src"
 ```

@@ -9,7 +9,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from e3e_world.camera import center_ray, spherical_origin
-from e3e_world.data import iter_modelnet10_records
+from e3e_world.data import ModelRecord, iter_modelnet10_records
 from e3e_world.geometry import SurfaceMesh, read_off
 from e3e_world.tools import ExplorationEpisode
 from e3e_world.world import ModelNetWorld
@@ -65,6 +65,23 @@ class WorldTests(unittest.TestCase):
             photo = world.photo(45, 20)
             self.assertTrue(Path(photo["image_path"]).exists())
 
+    def test_from_record_resolves_relative_path_with_dataset_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "ModelNet10"
+            off_path = root / "chair" / "test" / "chair_0001.off"
+            off_path.parent.mkdir(parents=True)
+            _write_cube_off(off_path)
+
+            record = ModelRecord(
+                class_name="chair",
+                model_id="chair_0001",
+                split="test",
+                data_path="chair/test/chair_0001.off",
+            )
+            world = ModelNetWorld.from_record(record, dataset_root=root, image_dir=Path(tmp) / "images")
+
+            self.assertTrue(world.raycast(0, 0)["hit"])
+
 
 class EpisodeTests(unittest.TestCase):
     def test_budget_check_happens_before_photo_side_effect(self):
@@ -99,6 +116,8 @@ class DataTests(unittest.TestCase):
             self.assertEqual(records[0].split, "test")
             self.assertEqual(records[0].data_type, "mesh_off")
             self.assertEqual(records[0].model_id, "chair_0001")
+            self.assertEqual(records[0].data_path, "chair/test/chair_0001.off")
+            self.assertFalse(Path(records[0].data_path).is_absolute())
 
     def test_iter_modelnet10_records_rejects_unknown_classes(self):
         with tempfile.TemporaryDirectory() as tmp:
