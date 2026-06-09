@@ -1,0 +1,230 @@
+{
+  "deepseek-v4-pro": {
+    "A3": {
+      "summary": {
+        "n": 10,
+        "accuracy": 0.0,
+        "n_correct": 0,
+        "avg_tool_calls": 1.0,
+        "avg_photo_calls": 1.0,
+        "avg_raycast_calls": 0.0,
+        "avg_budget_used": 1.0,
+        "n_error": 10
+      },
+      "per_class": {
+        "bathtub": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "bed": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "chair": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "desk": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "dresser": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "monitor": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "night_stand": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "sofa": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "table": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        },
+        "toilet": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 1.0,
+          "n_error": 1
+        }
+      },
+      "episodes": [
+        {
+          "predicted_class": "unknown",
+          "true_class": "bathtub",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 8837', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 7071', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "bed",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 5925', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 4159', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "chair",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 10969', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 9203', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "desk",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 5789', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 4023', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "dresser",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 4413', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 2647', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "monitor",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 5521', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 3755', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "night_stand",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 4761', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 2995', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "sofa",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 4273', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 2507', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "table",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 5613', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 3847', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        },
+        {
+          "predicted_class": "unknown",
+          "true_class": "toilet",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 1.0,
+          "budget_initial": 3.0,
+          "error": "Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 11857', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}} | final_judgment: Error code: 400 - {'error': {'message': 'Failed to deserialize the JSON body into the target type: messages[1]: unknown variant `image_url`, expected `text` at line 1 column 10091', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}"
+        }
+      ]
+    }
+  }
+}

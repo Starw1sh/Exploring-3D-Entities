@@ -1,0 +1,230 @@
+{
+  "qwen3.7-plus": {
+    "A0": {
+      "summary": {
+        "n": 10,
+        "accuracy": 0.5,
+        "n_correct": 5,
+        "avg_tool_calls": 1.0,
+        "avg_photo_calls": 1.0,
+        "avg_raycast_calls": 0.0,
+        "avg_budget_used": 0.0,
+        "n_error": 0
+      },
+      "per_class": {
+        "bathtub": {
+          "n": 1,
+          "accuracy": 1.0,
+          "n_correct": 1,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "bed": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "chair": {
+          "n": 1,
+          "accuracy": 1.0,
+          "n_correct": 1,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "desk": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "dresser": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "monitor": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "night_stand": {
+          "n": 1,
+          "accuracy": 1.0,
+          "n_correct": 1,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "sofa": {
+          "n": 1,
+          "accuracy": 0.0,
+          "n_correct": 0,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "table": {
+          "n": 1,
+          "accuracy": 1.0,
+          "n_correct": 1,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        },
+        "toilet": {
+          "n": 1,
+          "accuracy": 1.0,
+          "n_correct": 1,
+          "avg_tool_calls": 1.0,
+          "avg_photo_calls": 1.0,
+          "avg_raycast_calls": 0.0,
+          "avg_budget_used": 0.0,
+          "n_error": 0
+        }
+      },
+      "episodes": [
+        {
+          "predicted_class": "bathtub",
+          "true_class": "bathtub",
+          "correct": true,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "toilet",
+          "true_class": "bed",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "chair",
+          "true_class": "chair",
+          "correct": true,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "bed",
+          "true_class": "desk",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "monitor",
+          "true_class": "dresser",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "chair",
+          "true_class": "monitor",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "night_stand",
+          "true_class": "night_stand",
+          "correct": true,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "chair",
+          "true_class": "sofa",
+          "correct": false,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "table",
+          "true_class": "table",
+          "correct": true,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        },
+        {
+          "predicted_class": "toilet",
+          "true_class": "toilet",
+          "correct": true,
+          "n_photo": 1,
+          "n_raycast": 0,
+          "n_tool_calls": 1,
+          "budget_used": 0.0,
+          "budget_initial": 0.0,
+          "error": null
+        }
+      ]
+    }
+  }
+}

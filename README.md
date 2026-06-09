@@ -132,6 +132,18 @@ $env:MODELNET10_ROOT = "..\ModelNet10"
 python scripts/smoke_test_world.py --manifest outputs\manifests\modelnet10_test_manifest.jsonl --output-dir outputs\images
 ```
 
+如果你要测试 Qwen 3.7 Plus，可以把 API Key、模型名和 OpenAI 兼容地址一起传给实验脚本：
+
+```powershell
+conda activate e3e
+$env:OPENAI_API_KEY = "你的API_Key"
+$env:QWEN_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+$env:MODELNET10_ROOT = "..\ModelNet10"
+python scripts\run_experiment.py --dataset $env:MODELNET10_ROOT --models qwen3.7-plus --settings A3 --samples-per-class 1 --budget 3 --output results\qwen_smoke.json
+```
+
+如果你的兼容服务直接使用 `OPENAI_BASE_URL`，也可以不设置 `QWEN_BASE_URL`；代码会优先读取 `QWEN_BASE_URL`，然后回退到 `OPENAI_BASE_URL`。
+
 ## 仓库结构
 
 ```text
@@ -160,7 +172,66 @@ e3e/
     manifests/
     smoke_history.json
     modelnet_debug_report.json
+  results/
+    *.json
+    *.csv
 ```
+
+## results 目录结构与内容
+
+`results/` 用于保存实验原始结果（JSON）和后处理统计表（CSV）。当前目录中常见文件如下：
+
+```text
+results/
+  deepseek_smoke.json
+  deepseek_smoke.csv
+
+  qwen_smoke.json
+  qwen_smoke.csv
+
+  qwen_a0_1perclass.json
+  qwen_a0_1perclass.csv
+  qwen_a0_10perclass.json
+  qwen_a0_10perclass.csv
+
+  qwen_a1_10perclass.json
+  qwen_a1_10perclass.csv
+  qwen_a1_10perclass_budget2.json
+  qwen_a1_10perclass_budget2.csv
+  qwen_a1_10perclass_budget5.json
+  qwen_a1_10perclass_budget5.csv
+
+  qwen_a2_1perclass.json
+  qwen_a2_1perclass.csv
+  qwen_a2_1perclass_budget5.json
+  qwen_a2_1perclass_budget5_1.json
+  qwen_a2_1perclass_budget5_1.csv
+  qwen_a2_1perclass_budget5_2.json
+  qwen_a2_1perclass_budget5_2.csv
+  qwen_a2_1perclass_budget5_3.json
+  qwen_a2_1perclass_budget5_3.csv
+  qwen_a2_1perclass_budget5_4.json
+  qwen_a2_1perclass_budget5_4.csv
+  qwen_a2_1perclass_budget5_5.json
+  qwen_a2_1perclass_budget5_5.csv
+  qwen_a2_1perclass_budget5_sum.csv
+  qwen_a2_1perclass_budget5_mean.csv
+
+  qwen_a3_1perclass.json
+  qwen_a3_1perclass.csv
+  qwen_a3_10perclass_budget5.json
+  qwen_a3_10perclass_budget5.csv
+```
+
+内容说明：
+
+- `*.json`：实验原始输出，包含 model/setting 的 summary、per_class、episodes 详情，以及每步工具调用和 LLM 响应。
+- `*_smoke.*`：小规模 smoke test 结果，用于快速验证流程。
+- `*_budget*.json`：固定预算实验结果（例如 `budget5`）。
+- `*_1` 到 `*_5`：多次重复实验（不同随机采样或不同运行批次）的结果文件。
+- `*_sum.csv`：将多次混淆矩阵按元素求和后的结果。
+- `*_mean.csv`：将多次混淆矩阵按元素取平均后的结果。
+- 其他 `*.csv`：由 `scripts/export_confusion_csv.py` 从对应 JSON 导出的混淆矩阵概率表（行是真实类别，列是预测类别）。
 
 ### 根目录文件
 
